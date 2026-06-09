@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategy 3: AWS ECS Deployment</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; margin-top: 80px; background-color: #f0f4f8; }
+        .container-card { background: white; padding: 40px; border-radius: 12px; display: inline-block; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-top: 5px solid #1ec99a; }
+        button { padding: 12px 24px; font-size: 16px; background-color: #1ec99a; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #159e78; }
+        #output { margin-top: 25px; font-weight: bold; color: #004d40; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <div class="container-card">
+        <h1>Containerized Architecture Live! 🐳</h1>
+        <p>Your Express and Flask applications are now running as serverless microservices.</p>
+        <button onclick="pingEcsBackend()">Query Containerized Backend</button>
+        <p id="output"></p>
+    </div>
+
+    <script>
+        function pingEcsBackend() {
+            const outBox = document.getElementById('output');
+            outBox.innerText = "Reaching out to ECS task engine...";
+            
+            fetch('/api/status')
+                .then(res => res.json())
+                .then(data => { outBox.innerText = "✅ " + data.message + " (" + data.architecture + ")"; })
+                .catch(err => { outBox.innerText = "❌ Error: " + err.message; });
+        }
+    </script>
+</body>
+</html>
